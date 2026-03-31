@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Upload Your Resume</h2>
+
+<form method="POST" action="/analyze" enctype="multipart/form-data" onsubmit="showLoader()">
+    <input type="file" name="resume" accept=".pdf" required>
+    <br>
+    <button type="submit">Analyze Resume</button>
+</form>
+
+<div id="loader" style="display:none; margin-top:20px;">
+    <p>Analyzing Resume...</p>
+</div>
+
+<script>
+function showLoader(){
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+{% endblock %}

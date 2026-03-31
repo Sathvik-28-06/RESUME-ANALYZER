@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>ATS Resume Analysis Result</h2>
+
+<p><strong>Total ATS Score:</strong> {{ score }} / 100</p>
+<p><strong>Status:</strong> {{ status }}</p>
+<p><strong>Total Words:</strong> {{ word_count }}</p>
+<p><strong>Keyword Score:</strong> {{ keyword_score }} / 50</p>
+
+<h3>Feedback & Suggestions</h3>
+
+<ul>
+    {% for msg in feedback %}
+        <li>{{ msg }}</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="/">Analyze Another Resume</a>
+
+{% endblock %}

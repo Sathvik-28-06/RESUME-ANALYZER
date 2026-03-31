@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>ATS Resume Analysis Result</h2>
+
+<div class="circle" id="circle">
+    <span id="scoreText">{{ score }}</span>
+</div>
+
+<p><strong>Status:</strong> {{ status }}</p>
+<p><strong>Total Words:</strong> {{ word_count }}</p>
+<p><strong>Keyword Score:</strong> {{ keyword_score }} / 50</p>
+
+<h3>Feedback & Suggestions</h3>
+<ul>
+    {% for msg in feedback %}
+        <li>{{ msg }}</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="/">Analyze Another Resume</a>
+
+<script>
+window.onload = function() {
+    let score = {{ score }};
+    let degree = score * 3.6;
+    document.getElementById("circle").style.background =
+        "conic-gradient(#00c6ff " + degree + "deg, rgba(255,255,255,0.1) " + degree + "deg)";
+}
+</script>
+
+{% endblock %}
